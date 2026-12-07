@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ООО «Юницентр» — Проектирование, монтаж и ТО систем безопасности в СПб и ЛО</title>
+  <meta name="description" content="Проектирование, монтаж и техническое обслуживание пожарной сигнализации (АПС), СОУЭ, СКУД и IP-видеонаблюдения в Санкт-Петербурге и Ленинградской области. Лицензия МЧС, допуск СРО.">
+  <style>
+    :root {
+      --bg: #090e1a;
+      --bg-elevated: #111827;
+      --card: #161f33;
+      --card-hover: #1c2740;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26334d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-weight: 600; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.2s ease; font-size: 15px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 20px rgba(239, 68, 68, 0.28); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25); }
+    .btn-blue:hover:not(:disabled) { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-outline { background: rgba(15, 23, 42, 0.7); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--blue); background: var(--card-hover); }
+
+    /* Topbar & Header */
+    .topbar { background: #050811; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); padding: 8px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; box-shadow: 0 0 8px var(--green); }
+    header { background: rgba(9, 14, 26, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 50; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; }
+    .logo-mark { background: linear-gradient(135deg, var(--accent), #b91c1c); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 15px; letter-spacing: 0.5px; }
+    .logo-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .phone-link { font-weight: 700; font-size: 16px; color: #fff; }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; border-bottom: 1px solid var(--border); position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 36px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(239, 68, 68, 0.14); color: #fca5a5; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; border: 1px solid rgba(239, 68, 68, 0.35); }
+    h1 { font-size: 38px; line-height: 1.18; margin-bottom: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-desc { color: var(--muted); font-size: 17px; margin-bottom: 28px; max-width: 650px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .metric-card strong { display: block; font-size: 15px; color: #fff; margin-bottom: 3px; }
+    .metric-card span { font-size: 12.5px; color: var(--muted); display: block; }
+
+    /* Hero Quick Lead Card */
+    .hero-form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); }
+    .hero-form-card h3 { font-size: 20px; margin-bottom: 6px; }
+    .hero-form-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+    /* Inputs */
+    .field { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1120; color: #fff; font-size: 14.5px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .field:focus { outline: none; border-color: var(--blue); }
+
+    /* Sections */
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 36px; }
+    .sec-kicker { color: var(--blue); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    h2 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); font-size: 16px; max-width: 720px; }
+
+    /* Cards Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-3px); border-color: #3b5280; }
+    .card-num { font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(239, 68, 68, 0.12); padding: 4px 10px; border-radius: 6px; display: inline-block; margin-bottom: 12px; }
+    .card h3 { font-size: 19px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .card ul { margin: 14px 0 22px 18px; color: var(--muted); font-size: 14px; }
+    .card li { margin-bottom: 7px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); margin-top: 16px; }
+    .price-tag { font-size: 18px; font-weight: 800; color: #38bdf8; }
+
+    /* Interactive Quiz & Calc Hub */
+    .hub-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 32px; max-width: 900px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+    .tabs { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
+    .tab-btn { padding: 10px 16px; border-radius: 10px; background: #0b1120; border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 600; transition: 0.2s; }
+    .tab-btn:hover { color: #fff; border-color: #475569; }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+    .bonus-pill { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .progress-track { height: 7px; background: #0b1120; border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width 0.3s ease; }
+    .q-heading { font-size: 21px; font-weight: 700; margin-bottom: 18px; }
+    .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .opt-card { background: #0b1120; border: 1px solid var(--border); padding: 15px 16px; border-radius: 10px; cursor: pointer; text-align: left; color: var(--text); font-size: 14.5px; transition: all 0.15s; display: flex; align-items: center; gap: 10px; }
+    .opt-card:hover { border-color: var(--blue); background: #111b33; }
+    .opt-card.selected { border-color: var(--accent); background: rgba(239, 68, 68, 0.14); font-weight: 600; }
+    .opt-check { width: 18px; height: 18px; border-radius: 5px; border: 1px solid #475569; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .opt-card.selected .opt-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .quiz-controls { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    /* Calculator */
+    .calc-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; }
+    .chk-row { display: flex; align-items: center; justify-content: space-between; background: #0b1120; border: 1px solid var(--border); padding: 11px 14px; border-radius: 10px; margin-bottom: 9px; cursor: pointer; font-size: 14px; }
+    .chk-row:hover { border-color: #475569; }
+    .chk-left { display: flex; align-items: center; gap: 10px; }
+    .chk-price { color: var(--muted); font-size: 12.5px; }
+    .range-wrap { margin: 12px 0 18px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .result-panel { background: #0b1120; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .result-sum { font-size: 32px; font-weight: 800; color: #38bdf8; margin: 6px 0; }
+
+    /* Steps & FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .step-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .step-badge { color: #38bdf8; font-weight: 800; font-size: 13px; margin-bottom: 8px; display: block; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { font-weight: 700; cursor: pointer; font-size: 15.5px; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+
+    /* Footer */
+    footer { background: #050811; padding: 48px 0; font-size: 14px; color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+    footer h4 { color: #fff; margin-bottom: 12px; font-size: 16px; }
+    footer li { list-style: none; margin-bottom: 8px; }
+
+    /* Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(3, 7, 18, 0.82); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-window { background: var(--card); border: 1px solid var(--border); border-radius: 16px; max-width: 680px; width: 100%; padding: 28px; position: relative; max-height: 92vh; overflow-y: auto; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6); }
+    .modal-close { position: absolute; top: 16px; right: 18px; background: #0b1120; border: 1px solid var(--border); color: var(--muted); width: 34px; height: 34px; border-radius: 8px; font-size: 20px; cursor: pointer; }
+    .modal-close:hover { color: #fff; border-color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .calc-layout { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+      .nav-links { display: none; }
+      .hero-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div><span class="status-dot"></span>Инженеры на линии · Санкт-Петербург и Ленинградская область · 09:00–20:00</div>
+    <div>Лицензия МЧС · Допуск СРО · Работа по СП 484–486, ГОСТ 34428-2018 и ФЗ-123</div>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">ЮЦ</span>
+      <div>
+        ООО «Юницентр»
+        <span class="logo-sub">Инженерные системы безопасности</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#systems">Системы</a>
+      <a href="#services">Пожарная безопасность и ТО</a>
+      <a href="#hub">Квиз и калькулятор</a>
+      <a href="#steps">Этапы работы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+79028265869" class="phone-link">+7 (902) 826-58-69</a>
+      <button class="btn btn-primary" onclick="openModalQuiz(0)">Рассчитать смету</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">Гарантия сдачи объекта инспектору МЧС</div>
+      <h1>Проектирование, монтаж и ТО систем пожарной и физической безопасности в СПб и ЛО</h1>
+      <p class="hero-desc">Комплексное оснащение коммерческих, складских и производственных объектов под ключ: от разработки проектной документации и планов эвакуации до пусконаладки и ежемесячного регламентного обслуживания.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="openModalQuiz(0)">Пройти квиз и получить смету (1 мин)</button>
+        <a href="https://wa.me/79028265869" target="_blank" class="btn btn-outline">Написать в WhatsApp</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <strong>Выезд инженера — 0 ₽</strong>
+          <span>Аудит объекта по СПб и ЛО за 24 часа</span>
+        </div>
+        <div class="metric-card">
+          <strong>Смета за 1 рабочий день</strong>
+          <span>В 2–3 вариантах бюджета под ТЗ</span>
+        </div>
+        <div class="metric-card">
+          <strong>Полный пакет актов</strong>
+          <span>Исполнительная документация и журналы</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-form-card">
+      <h3>Заказать выезд инженера</h3>
+      <p>Осмотрим объект, проверим текущие системы на соответствие нормам МЧС и подготовим точную смету.</p>
+      <input type="text" id="hero-name" class="field" placeholder="Ваше имя">
+      <input type="tel" id="hero-phone" class="field" placeholder="Телефон или WhatsApp *">
+      <select id="hero-sys" class="field">
+        <option value="Пожарная сигнализация (АПС) и СОУЭ">Пожарная сигнализация (АПС) и СОУЭ</option>
+        <option value="СКУД, турникеты и домофония">СКУД, турникеты и домофония</option>
+        <option value="IP-видеонаблюдение">IP-видеонаблюдение</option>
+        <option value="Охранная сигнализация">Охранная сигнализация</option>
+        <option value="Огнезащита / Планы эвакуации / ВПВ">Огнезащита / Планы эвакуации / ВПВ</option>
+        <option value="Техническое обслуживание (ТО)">Техническое обслуживание (ТО)</option>
+      </select>
+      <button class="btn btn-blue" style="width:100%;" id="hero-submit-btn" onclick="submitHeroForm()">Получить расчёт сметы</button>
+      <div style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">Или отправьте ТЗ / план БТИ на <strong>unicentr@bk.ru</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Базовые инженерные системы</div>
+      <h2>Ключевые направления интеграции</h2>
+      <p class="sec-sub">Объединяем противопожарную автоматику, контроль доступа и видеонаблюдение в единый отказоустойчивый контур объекта.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <span class="card-num">01 · АПС И СОУЭ</span>
+          <h3>Пожарная сигнализация и оповещение</h3>
+          <p>Адресные и аналоговые системы раннего обнаружения возгорания и оповещения людей 1–5 типов.</p>
+          <ul>
+            <li>Проектирование по СП 484.1311500.2020 и СП 3.13130</li>
+            <li>Монтаж извещателей, ППКП, речевого и светозвукового оповещения</li>
+            <li>Интеграция с вентиляцией, дымоудалением и лифтами</li>
+            <li>Оборудование Болид (Орион), Рубеж, Стрелец-ПРО</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">от 45 000 ₽</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(1)">Подобрать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-num">02 · СКУД И ДОМОФОНИЯ</span>
+          <h3>Системы контроля и управления доступом</h3>
+          <p>Управление доступом сотрудников и транспорта, учёт рабочего времени и защита периметра.</p>
+          <ul>
+            <li>Электромагнитные и электромеханические замки, турникеты</li>
+            <li>IP-домофония, вызывные панели, шлагбаумы, распознавание номеров</li>
+            <li>Автоматическая разблокировка дверей при пожарной тревоге</li>
+            <li>Решения на базе Sigur, Parsec, Gate, Hikvision, Dahua</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">от 28 000 ₽</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(2)">Подобрать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-num">03 · ВИДЕОНАБЛЮДЕНИЕ</span>
+          <h3>IP-видеонаблюдение и видеоаналитика</h3>
+          <p>Круглосуточный контроль производственных зон, складов, касс и территории с удалённым доступом.</p>
+          <ul>
+            <li>Расчёт углов обзора и «слепых» зон на плане объекта</li>
+            <li>Установка внутренних, уличных и антивандальных камер 2–8 Мп</li>
+            <li>Настройка серверов, PoE-коммутаторов и архива от 30 суток</li>
+            <li>Оборудование Hikvision, HiWatch, Dahua, Trassir</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">от 35 000 ₽</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(2)">Подобрать →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Полный спектр работ</div>
+      <h2>Пожарная безопасность, охрана и сервис (ТО)</h2>
+      <p class="sec-sub">Закрываем все требования надзорных органов МЧС и задачи физической охраны силами одного лицензированного подрядчика.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <h3>Внутренний противопожарный водопровод (ВПВ)</h3>
+          <p>Монтаж пожарных кранов, шкафов, рукавов, насосных станций и проведение испытаний водоотдачи с оформлением официальных протоколов.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:13px;color:var(--muted);">Протоколы испытаний</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(1)">Заказать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Огнезащитная обработка конструкций</h3>
+          <p>Сертифицированная огнезащита металлоконструкций, деревянных перекрытий и воздуховодов с выдачей акта проверки качества.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:13px;color:var(--muted);">Лицензия МЧС</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(1)">Заказать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Планы эвакуации по ГОСТ и обучение ПТМ</h3>
+          <p>Изготовление фотолюминесцентных планов по ГОСТ 34428-2018. Обучение руководителей и ответственных с выдачей удостоверений.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:13px;color:var(--muted);">ГОСТ 34428-2018</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(1)">Заказать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Монтаж охранной сигнализации</h3>
+          <p>Установка датчиков движения, разбития стекла, открытия дверей и тревожных кнопок с выводом сигнала на пульт ЧОП или Росгвардии.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:13px;color:var(--muted);">24/7 мониторинг</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(0)">Заказать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Техническое обслуживание (ТО) и ремонт</h3>
+          <p>Ежемесячный регламент ТО пожарной сигнализации, СОУЭ, видеонаблюдения и СКУД. Ведение журнала эксплуатации для инспектора МЧС.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:13px;color:var(--muted);">Выезд по аварии 24/7</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(1)">Заказать →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Аудит и восстановление систем</h3>
+          <p>Обследование смонтированных ранее систем, устранение ложных срабатываний, замена неисправных извещателей и приведение к нормам СП 484.</p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:13px;color:var(--muted);">Акт обследования</span>
+          <button class="btn btn-outline" onclick="openModalQuiz(1)">Заказать →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hub">
+  <div class="container">
+    <div class="sec-head" style="text-align:center;">
+      <div class="sec-kicker" style="justify-content:center;">Интерактивный подбор</div>
+      <h2>Рассчитайте стоимость или пройдите инженерный квиз</h2>
+      <p class="sec-sub" style="margin:0 auto;">Ответьте на несколько вопросов за 1 минуту — мы подготовим смету в 2 вариантах бюджета и закрепим бесплатный выезд инженера.</p>
+    </div>
+
+    <div class="hub-box">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-q0" onclick="switchHub('q0')">Квиз 1: Общий расчёт объекта</button>
+        <button class="tab-btn" id="tab-q1" onclick="switchHub('q1')">Квиз 2: Проверка МЧС и АПС</button>
+        <button class="tab-btn" id="tab-q2" onclick="switchHub('q2')">Квиз 3: Видео и СКУД</button>
+        <button class="tab-btn" id="tab-calc" onclick="switchHub('calc')">Калькулятор по м²</button>
+      </div>
+
+      <div id="hub-quiz-area"></div>
+
+      <div id="hub-calc-area" style="display:none;">
+        <div class="calc-layout">
+          <div>
+            <p style="font-weight:700;margin-bottom:12px;">1. Выберите необходимые системы и услуги:</p>
+            <label class="chk-row"><span class="chk-left"><input type="checkbox" class="calc-cb" value="350" data-name="Пожарная сигнализация (АПС)" checked onchange="updateCalc()"> Пожарная сигнализация (АПС)</span><span class="chk-price">~350 ₽/м²</span></label>
+            <label class="chk-row"><span class="chk-left"><input type="checkbox" class="calc-cb" value="250" data-name="Система оповещения (СОУЭ)" checked onchange="updateCalc()"> Система оповещения (СОУЭ)</span><span class="chk-price">~250 ₽/м²</span></label>
+            <label class="chk-row"><span class="chk-left"><input type="checkbox" class="calc-cb" value="300" data-name="IP-видеонаблюдение" onchange="updateCalc()"> IP-видеонаблюдение</span><span class="chk-price">~300 ₽/м²</span></label>
+            <label class="chk-row"><span class="chk-left"><input type="checkbox" class="calc-cb" value="220" data-name="СКУД и домофония" onchange="updateCalc()"> СКУД и домофония</span><span class="chk-price">~220 ₽/м²</span></label>
+            <label class="chk-row"><span class="chk-left"><input type="checkbox" class="calc-cb" value="180" data-name="Охранная сигнализация" onchange="updateCalc()"> Охранная сигнализация</span><span class="chk-price">~180 ₽/м²</span></label>
+            <label class="chk-row"><span class="chk-left"><input type="checkbox" class="calc-cb" value="140" data-name="Проектирование (раздел ПБ/СС)" onchange="updateCalc()"> Проектирование (раздел ПБ/СС)</span><span class="chk-price">~140 ₽/м²</span></label>
+          </div>
+          <div>
+            <p style="font-weight:700;">2. Площадь помещения: <span id="calc-area-label" style="color:#38bdf8;font-size:18px;">250 м²</span></p>
+            <div class="range-wrap">
+              <input type="range" id="calc-area-range" min="30" max="5000" step="10" value="250" oninput="updateCalc()">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>30 м²</span><span>2 500 м²</span><span>5 000 м²</span></div>
+            </div>
+            <p style="font-weight:700;margin-bottom:8px;">3. Тип объекта:</p>
+            <select id="calc-obj-type" class="field" onchange="updateCalc()">
+              <option value="1.0" data-label="Офис / административное помещение">Офис / административное помещение</option>
+              <option value="1.15" data-label="Магазин / торговый зал / кафе">Магазин / торговый зал / кафе</option>
+              <option value="0.9" data-label="Складской комплекс / ангар">Складской комплекс / ангар</option>
+              <option value="1.25" data-label="Производство / цех / медцентр">Производство / цех / медицинский центр</option>
+            </select>
+            <div class="result-panel">
+              <div style="font-size:13px;color:var(--muted);">Предварительный расчёт под ключ:</div>
+              <div class="result-sum" id="calc-total-display">150 000 ₽</div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Включает базовый комплект оборудования, кабель и монтажные работы. Точная смета — после осмотра инженером.</p>
+              <input type="tel" id="calc-phone-input" class="field" placeholder="Ваш телефон или WhatsApp *">
+              <button class="btn btn-primary" style="width:100%;" id="calc-submit-btn" onclick="submitCalcForm()">Зафиксировать расчёт</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Порядок взаимодействия</div>
+      <h2>4 шага от обследования до сдачи объекта</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <span class="step-badge">ШАГ 01</span>
+        <h3 style="margin-bottom:8px;">Бесплатный аудит</h3>
+        <p style="color:var(--muted);font-size:14px;">Инженер выезжает на объект в СПб или ЛО, изучает планировки, категорию пожарной опасности и формирует ТЗ.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">ШАГ 02</span>
+        <h3 style="margin-bottom:8px;">Проект и смета</h3>
+        <p style="color:var(--muted);font-size:14px;">Выпускаем рабочую документацию по актуальным СП и ГОСТ, согласовываем спецификацию и фиксируем цену в договоре.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">ШАГ 03</span>
+        <h3 style="margin-bottom:8px;">Монтаж и ПНР</h3>
+        <p style="color:var(--muted);font-size:14px;">Прокладываем кабельные трассы, монтируем датчики, камеры и контроллеры, проводим пусконаладку и испытания.</p>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">ШАГ 04</span>
+        <h3 style="margin-bottom:8px;">Сдача и сервис ТО</h3>
+        <p style="color:var(--muted);font-size:14px;">Передаём исполнительную документацию для МЧС и берём объект на ежемесячное регламентное техническое обслуживание.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container" style="max-width:860px;">
+    <div class="sec-head">
+      <div class="sec-kicker">Ответы главного инженера</div>
+      <h2>Частые вопросы заказчиков</h2>
+    </div>
+    <details open>
+      <summary>Есть ли у вас действующая лицензия МЧС и допуск СРО?</summary>
+      <p>Да, ООО «Юницентр» обладает действующей лицензией МЧС России на монтаж, техническое обслуживание и ремонт средств обеспечения пожарной безопасности зданий и сооружений, а также допуском СРО на проектирование. Копии документов прикладываем к договору и передаём для предъявления инспектору.</p>
+    </details>
+    <details>
+      <summary>Можно ли выполнить монтаж в работающем офисе или магазине без остановки процессов?</summary>
+      <p>Да. При необходимости наши бригады выполняют шумные и пыльные работы в вечернее время, ночью или в выходные дни, а кабельные трассы прокладываются аккуратно в кабель-каналах или за фальшпотолком.</p>
+    </details>
+    <details>
+      <summary>Берёте ли вы на техническое обслуживание системы, смонтированные другим подрядчиком?</summary>
+      <p>Да, мы проводим первичный технический аудит (бесплатно при заключении договора ТО), проверяем работоспособность шлейфов, извещателей и приборов, восстанавливаем утраченную документацию и ставим объект на ежемесячный регламент.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h4>ООО «Юницентр»</h4>
+      <p>Проектирование, монтаж, пусконаладка и техническое обслуживание систем пожарной сигнализации, СОУЭ, охранной сигнализации, СКУД, домофонии и видеонаблюдения.</p>
+      <p style="margin-top:10px;">Регион работы: Санкт-Петербург и Ленинградская область.</p>
+    </div>
+    <div>
+      <h4>Основные разделы</h4>
+      <ul>
+        <li><a href="#systems">Пожарная сигнализация и СОУЭ</a></li>
+        <li><a href="#systems">СКУД и IP-видеонаблюдение</a></li>
+        <li><a href="#services">Огнезащита, ВПВ и планы эвакуации</a></li>
+        <li><a href="#services">Техническое обслуживание (ТО)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Контакты для связи</h4>
+      <ul>
+        <li><strong>Телефон:</strong> <a href="tel:+79028265869">+7 (902) 826-58-69</a></li>
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/79028265869" target="_blank">+7 (902) 826-58-69</a></li>
+        <li><strong>E-mail:</strong> <a href="mailto:unicentr@bk.ru">unicentr@bk.ru</a></li>
+        <li><strong>График:</strong> Ежедневно с 09:00 до 20:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container" style="margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:12.5px;">
+    © 2026 ООО «Юницентр». Все права защищены. Информация на сайте носит справочный характер и не является публичной офертой.
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="quiz-modal">
+  <div class="modal-window">
+    <button class="modal-close" onclick="closeModalQuiz()">×</button>
+    <div id="modal-quiz-area"></div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // НАСТРОЙКИ ОТПРАВКИ ЗАЯВОК (Web3Forms подключён для unicentr@bk.ru)
+  // =========================================================================
+  const WEB3FORMS_KEY = "262cc0e5-a811-430a-ad35-e68ad4bc36c1";
+  const TG_BOT_TOKEN  = ""; // Опционально: токен бота от @BotFather
+  const TG_CHAT_ID    = ""; // Опционально: ID чата или группы в Telegram
+
+  const QUIZZES = [
+    {
+      name: "Общий расчёт стоимости объекта",
+      bonus: "Бонус: Смета в 2 вариантах + бесплатный выезд инженера",
+      steps: [
+        { q: "1. Какой у вас тип объекта?", opts: ["Офис / бизнес-центр", "Магазин / кафе / ресторан", "Складской комплекс / ангар", "Производство / цех / СТО", "Медцентр / школа / детский сад", "ЖК / паркинг / ТСЖ"] },
+        { q: "2. Какая примерная площадь помещений?", opts: ["До 100 м²", "100 – 300 м²", "300 – 1 000 м²", "1 000 – 5 000 м²", "Более 5 000 м²"] },
+        { q: "3. Какие системы нужно установить или обновить?", multi: true, opts: ["Пожарная сигнализация (АПС) и СОУЭ", "СКУД, турникеты, шлагбаум", "IP-видеонаблюдение", "Охранная сигнализация", "Планы эвакуации / огнезащита / ВПВ", "Техническое обслуживание (ТО)"] },
+        { q: "4. На какой стадии сейчас находится объект?", opts: ["Идёт ремонт / строительство", "Объект уже работает", "Есть предписание от МЧС", "Нужен только проект (ПБ / СС)"] }
+      ]
+    },
+    {
+      name: "Пожарная безопасность и проверка МЧС",
+      bonus: "Бонус: Аудит соответствия СП 484 и ФЗ-123 — 0 ₽",
+      steps: [
+        { q: "1. Какая задача стоит перед вами сейчас?", opts: ["Монтаж АПС и СОУЭ «с нуля»", "Модернизация старой сигнализации", "Устранение предписания инспектора МЧС", "Планы эвакуации / огнезащита / ВПВ", "Договор на ежемесячное ТО для МЧС"] },
+        { q: "2. Есть ли проектная документация на АПС?", opts: ["Да, есть актуальный проект", "Есть старый проект (нужна переработка)", "Нет, нужно разработать с нуля"] },
+        { q: "3. Требуется ли интеграция с инженерными системами?", opts: ["С вентиляцией, дымоудалением и лифтами", "С разблокировкой дверей СКУД при пожаре", "Нет, автономная работа АПС и СОУЭ", "Нужна консультация инженера"] },
+        { q: "4. Где расположен объект?", opts: ["Санкт-Петербург (в пределах КАД)", "Ленинградская область (до 50 км от КАД)", "Ленинградская область (более 50 км от КАД)"] }
+      ]
+    },
+    {
+      name: "Подбор IP-видеонаблюдения и СКУД",
+      bonus: "Бонус: Схема расстановки камер без «слепых» зон",
+      steps: [
+        { q: "1. Где планируется установка камер или точек доступа?", opts: ["Внутри помещений (офис, склад, зал)", "На улице (периметр, парковка, ворота)", "Комбинированный вариант (улица + внутри)"] },
+        { q: "2. Какие задачи нужно решить в первую очередь?", multi: true, opts: ["Общий обзор и контроль порядка", "Распознавание лиц / автономеров", "Учёт рабочего времени (СКУД)", "Контроль въезда (шлагбаум / ворота)"] },
+        { q: "3. Сколько ориентировочно камер или дверей?", opts: ["1–4 точки", "5–12 точек", "13–30 точек", "Более 30 точек (нужен проект)"] }
+      ]
+    }
+  ];
+
+  let quizState = {
+    "hub-quiz-area": { idx: 0, step: 0, answers: {} },
+    "modal-quiz-area": { idx: 0, step: 0, answers: {} }
+  };
+
+  function renderQuiz(containerId) {
+    const st = quizState[containerId];
+    const quiz = QUIZZES[st.idx];
+    const el = document.getElementById(containerId);
+    const totalSteps = quiz.steps.length + 1;
+    const progress = Math.round(((st.step + 1) / totalSteps) * 100);
+
+    if (st.step < quiz.steps.length) {
+      const current = quiz.steps[st.step];
+      const saved = st.answers[st.step] || (current.multi ? [] : "");
+      const optsHtml = current.opts.map(opt => {
+        const isSelected = current.multi ? saved.includes(opt) : saved === opt;
+        return `<button type="button" class="opt-card ${isSelected ? 'selected' : ''}" onclick="handleOption('${containerId}', '${opt.replace(/'/g, "\'")}', ${!!current.multi})">
+          <span class="opt-check">${isSelected ? '✓' : ''}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="quiz-top">
+          <span>${quiz.name} · <strong>Шаг ${st.step + 1} из ${totalSteps}</strong></span>
+          <span class="bonus-pill">${quiz.bonus}</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" style="width:${progress}%"></div></div>
+        <div class="q-heading">${current.q}</div>
+        <div class="opts-grid">${optsHtml}</div>
+        <div class="quiz-controls">
+          ${st.step > 0 ? `<button type="button" class="btn btn-outline" onclick="changeStep('${containerId}', -1)">← Назад</button>` : `<span></span>`}
+          <button type="button" class="btn btn-primary" onclick="changeStep('${containerId}', 1)">Далее →</button>
+        </div>
+      `;
+    } else {
+      el.innerHTML = `
+        <div class="quiz-top">
+          <span>${quiz.name} · <strong>Финальный шаг</strong></span>
+          <span class="bonus-pill">${quiz.bonus}</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" style="width:100%"></div></div>
+        <div class="q-heading">Куда отправить расчёт и зафиксировать бесплатный выезд инженера по СПб и ЛО?</div>
+        <input type="text" id="${containerId}-name" class="field" placeholder="Ваше имя">
+        <input type="tel" id="${containerId}-phone" class="field" placeholder="Телефон или WhatsApp *">
+        <select id="${containerId}-channel" class="field">
+          <option value="WhatsApp">Отправить расчёт в WhatsApp</option>
+          <option value="Telegram">Отправить расчёт в Telegram</option>
+          <option value="Телефонный звонок">Перезвонить и обсудить детали</option>
+        </select>
+        <div class="quiz-controls">
+          <button type="button" class="btn btn-outline" onclick="changeStep('${containerId}', -1)">← Назад</button>
+          <button type="button" class="btn btn-primary" id="${containerId}-submit" onclick="finishQuiz('${containerId}')">Получить смету и бонус</button>
+        </div>
+      `;
+    }
+  }
+
+  function handleOption(containerId, value, isMulti) {
+    const st = quizState[containerId];
+    if (isMulti) {
+      const list = st.answers[st.step] || [];
+      st.answers[st.step] = list.includes(value) ? list.filter(v => v !== value) : [...list, value];
+      renderQuiz(containerId);
+    } else {
+      st.answers[st.step] = value;
+      st.step += 1;
+      renderQuiz(containerId);
+    }
+  }
+
+  function changeStep(containerId, delta) {
+    quizState[containerId].step += delta;
+    renderQuiz(containerId);
+  }
+
+  async function finishQuiz(containerId) {
+    const phone = document.getElementById(`${containerId}-phone`).value.trim();
+    if (!phone) { alert("Пожалуйста, укажите номер телефона для связи."); return; }
+    const name = document.getElementById(`${containerId}-name`).value.trim() || "Не указано";
+    const channel = document.getElementById(`${containerId}-channel`).value;
+    const st = quizState[containerId];
+    const quiz = QUIZZES[st.idx];
+    const btn = document.getElementById(`${containerId}-submit`);
+
+    const answersText = quiz.steps.map((s, i) => {
+      const ans = st.answers[i];
+      const formatted = Array.isArray(ans) ? (ans.length ? ans.join(", ") : "Не выбрано") : (ans || "Не выбрано");
+      return `${s.q} -> ${formatted}`;
+    }).join("
+");
+
+    btn.disabled = true;
+    btn.innerText = "Отправка...";
+
+    await sendLeadData({
+      source: `Квиз: ${quiz.name}`,
+      name: name,
+      phone: phone,
+      channel: channel,
+      details: answersText
+    });
+
+    document.getElementById(containerId).innerHTML = `
+      <div style="text-align:center;padding:28px 10px;">
+        <div style="font-size:42px;margin-bottom:10px;">✅</div>
+        <h3 style="font-size:22px;color:#4ade80;margin-bottom:10px;">Заявка успешно отправлена!</h3>
+        <p style="color:var(--muted);max-width:480px;margin:0 auto 20px;">Инженер ООО «Юницентр» уже получил ваши параметры и подготовит расчёт сметы в 2 вариантах бюджета.</p>
+        <button type="button" class="btn btn-outline" onclick="resetQuiz('${containerId}')">Пройти заново</button>
+      </div>
+    `;
+  }
+
+  function resetQuiz(containerId) {
+    quizState[containerId].step = 0;
+    quizState[containerId].answers = {};
+    renderQuiz(containerId);
+  }
+
+  function switchHub(mode) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + mode).classList.add("active");
+    if (mode === "calc") {
+      document.getElementById("hub-quiz-area").style.display = "none";
+      document.getElementById("hub-calc-area").style.display = "block";
+    } else {
+      document.getElementById("hub-calc-area").style.display = "none";
+      document.getElementById("hub-quiz-area").style.display = "block";
+      quizState["hub-quiz-area"] = { idx: parseInt(mode.replace("q", ""), 10), step: 0, answers: {} };
+      renderQuiz("hub-quiz-area");
+    }
+  }
+
+  function openModalQuiz(idx) {
+    quizState["modal-quiz-area"] = { idx: idx, step: 0, answers: {} };
+    renderQuiz("modal-quiz-area");
+    document.getElementById("quiz-modal").classList.add("open");
+  }
+
+  function closeModalQuiz() {
+    document.getElementById("quiz-modal").classList.remove("open");
+  }
+
+  function updateCalc() {
+    const area = parseInt(document.getElementById("calc-area-range").value, 10);
+    const typeSelect = document.getElementById("calc-obj-type");
+    const coef = parseFloat(typeSelect.value);
+    document.getElementById("calc-area-label").innerText = area + " м²";
+    let rate = 0;
+    document.querySelectorAll(".calc-cb:checked").forEach(cb => { rate += parseFloat(cb.value); });
+    const raw = area * rate * coef;
+    const total = rate === 0 ? 0 : Math.max(25000, Math.round(raw / 1000) * 1000);
+    document.getElementById("calc-total-display").innerText = total.toLocaleString("ru-RU") + " ₽";
+  }
+
+  async function submitCalcForm() {
+    const phone = document.getElementById("calc-phone-input").value.trim();
+    if (!phone) { alert("Пожалуйста, укажите телефон или WhatsApp."); return; }
+    const btn = document.getElementById("calc-submit-btn");
+    const area = document.getElementById("calc-area-range").value;
+    const typeSelect = document.getElementById("calc-obj-type");
+    const objLabel = typeSelect.options[typeSelect.selectedIndex].dataset.label;
+    const systems = Array.from(document.querySelectorAll(".calc-cb:checked")).map(cb => cb.dataset.name).join(", ") || "Не выбраны";
+    const sum = document.getElementById("calc-total-display").innerText;
+
+    btn.disabled = true;
+    btn.innerText = "Отправка...";
+
+    await sendLeadData({
+      source: "Онлайн-калькулятор по м²",
+      name: "Заявка из калькулятора",
+      phone: phone,
+      channel: "Телефон / WhatsApp",
+      details: `Объект: ${objLabel}
+Площадь: ${area} м²
+Системы: ${systems}
+Предварительный расчёт: ${sum}`
+    });
+
+    btn.disabled = false;
+    btn.innerText = "Зафиксировано ✓";
+    document.getElementById("calc-phone-input").value = "";
+    alert("Расчёт зафиксирован! Инженер свяжется с вами по номеру " + phone);
+  }
+
+  async function submitHeroForm() {
+    const phone = document.getElementById("hero-phone").value.trim();
+    if (!phone) { alert("Пожалуйста, введите номер телефона."); return; }
+    const name = document.getElementById("hero-name").value.trim() || "Не указано";
+    const sys = document.getElementById("hero-sys").value;
+    const btn = document.getElementById("hero-submit-btn");
+
+    btn.disabled = true;
+    btn.innerText = "Отправка...";
+
+    await sendLeadData({
+      source: "Форма выезда инженера (первый экран)",
+      name: name,
+      phone: phone,
+      channel: "Телефон / WhatsApp",
+      details: `Интересующая система: ${sys}`
+    });
+
+    btn.disabled = false;
+    btn.innerText = "Заявка отправлена ✓";
+    document.getElementById("hero-name").value = "";
+    document.getElementById("hero-phone").value = "";
+    alert("Спасибо! Инженер ООО «Юницентр» свяжется с вами в ближайшее время.");
+  }
+
+  async function sendLeadData(payload) {
+    // 1. Отправка на почту unicentr@bk.ru через Web3Forms
+    if (WEB3FORMS_KEY) {
+      try {
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Новая заявка с сайта Юницентр — ${payload.source}`,
+            from_name: "Сайт ООО Юницентр",
+            Источник: payload.source,
+            Имя: payload.name,
+            Телефон: payload.phone,
+            Способ_связи: payload.channel,
+            Детали_заявки: payload.details
+          })
+        });
+      } catch (e) { console.error("Web3Forms error:", e); }
+    }
+
+    // 2. Опциональная отправка в Telegram
+    if (TG_BOT_TOKEN && TG_CHAT_ID) {
+      const text = `🔔 Новая заявка (Юницентр)
+Источник: ${payload.source}
+Имя: ${payload.name}
+Телефон: ${payload.phone}
+Связь: ${payload.channel}
+
+${payload.details}`;
+      try {
+        await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
+        });
+      } catch (e) { console.error("Telegram error:", e); }
+    }
+  }
+
+  // Инициализация при загрузке
+  renderQuiz("hub-quiz-area");
+  updateCalc();
+</script>
+</body>
+</html>
